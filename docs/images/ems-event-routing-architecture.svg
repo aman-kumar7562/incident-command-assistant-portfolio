@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" role="img" aria-labelledby="title desc">
+  <title id="title">Conceptual event-management architecture</title>
+  <desc id="desc">Technical architecture diagram showing alarms emitted by service and platform components into an event-management system, rule processing and routing to an alert destination, with observability evidence separately consulted by NOC and incident responders.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#31445f" stroke-width="1" opacity=".38"/></pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1324"/><stop offset="1" stop-color="#14253d"/></linearGradient>
+    <linearGradient id="ems" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4164"/><stop offset="1" stop-color="#173451"/></linearGradient>
+    <marker id="solidArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1L11 6L1 11" fill="none" stroke="#61d6c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="dashArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1L11 6L1 11" fill="none" stroke="#f1b86a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#020813" flood-opacity=".45"/></filter>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif}.title{font-size:34px;font-weight:700;fill:#f4f7fc}.sub{font-size:17px;fill:#aebfd4}.lane{font-size:13px;font-weight:700;letter-spacing:1.6px;fill:#a6bad3}.h{font-size:19px;font-weight:700;fill:#eef4fa}.b{font-size:15px;fill:#bac9d9}.micro{font-size:13px;fill:#92a9c1}.tag{font-size:13px;font-weight:700;fill:#91e3d5}.warn{font-size:13px;font-weight:700;fill:#ffd08a}
+    </style>
+  </defs>
+  <rect width="1600" height="1040" rx="24" fill="url(#bg)"/><rect width="1600" height="1040" rx="24" fill="url(#grid)"/>
+  <text x="64" y="72" class="title">Event management: signal in, notification out</text>
+  <text x="66" y="106" class="sub">A conceptual map of event flow and the separate evidence path used by responders</text>
+  <text x="66" y="164" class="lane">1 · PRODUCERS</text><text x="563" y="164" class="lane">2 · EVENT MANAGEMENT</text><text x="1262" y="164" class="lane">3 · DESTINATION</text>
+  <g filter="url(#shadow)">
+    <rect x="64" y="192" width="300" height="125" rx="18" fill="#182943" stroke="#45617e"/>
+    <rect x="64" y="345" width="300" height="125" rx="18" fill="#182943" stroke="#45617e"/>
+    <rect x="450" y="190" width="666" height="326" rx="24" fill="url(#ems)" stroke="#4d87a1" stroke-width="2"/>
+    <rect x="1210" y="192" width="326" height="125" rx="18" fill="#182943" stroke="#45617e"/>
+    <rect x="1210" y="345" width="326" height="125" rx="18" fill="#183c3c" stroke="#4c9b8e"/>
+  </g>
+  <text x="92" y="235" class="h">Application / service</text><text x="92" y="266" class="b">Emits an event when a rule detects</text><text x="92" y="290" class="b">a condition worth investigating</text>
+  <text x="92" y="388" class="h">Platform / infrastructure</text><text x="92" y="419" class="b">Produces health and operational</text><text x="92" y="443" class="b">events from its own signals</text>
+  <path d="M365 255H437" fill="none" stroke="#61d6c4" stroke-width="3" marker-end="url(#solidArrow)"/><path d="M365 408H418Q438 408 438 388V300" fill="none" stroke="#61d6c4" stroke-width="3" marker-end="url(#solidArrow)"/>
+  <text x="376" y="238" class="micro">event input</text><text x="376" y="434" class="micro">event input</text>
+  <text x="486" y="234" class="tag">EMS PROCESSING BOUNDARY</text>
+  <rect x="486" y="260" width="180" height="96" rx="14" fill="#10253b" stroke="#4c718d"/><rect x="692" y="260" width="180" height="96" rx="14" fill="#10253b" stroke="#4c718d"/><rect x="898" y="260" width="180" height="96" rx="14" fill="#10253b" stroke="#4c718d"/>
+  <text x="506" y="296" class="h">Receive</text><text x="506" y="324" class="micro">event ingress</text>
+  <text x="712" y="296" class="h">Evaluate rules</text><text x="712" y="324" class="micro">match / classify</text>
+  <text x="918" y="296" class="h">Route</text><text x="918" y="324" class="micro">select destination</text>
+  <path d="M667 308H682" stroke="#61d6c4" stroke-width="3" marker-end="url(#solidArrow)"/><path d="M873 308H888" stroke="#61d6c4" stroke-width="3" marker-end="url(#solidArrow)"/>
+  <rect x="486" y="389" width="592" height="86" rx="13" fill="#1a3049" stroke="#65748a" stroke-dasharray="6 5"/>
+  <text x="512" y="423" class="warn">Maintenance suppression / snooze</text><text x="512" y="451" class="micro">Changes notification behavior; it does not verify service health.</text>
+  <path d="M987 357V380" stroke="#f1b86a" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#dashArrow)"/>
+  <path d="M1117 308H1198" fill="none" stroke="#61d6c4" stroke-width="3" marker-end="url(#solidArrow)"/><text x="1128" y="289" class="micro">routed alert</text>
+  <text x="1240" y="235" class="h">Alert destination</text><text x="1240" y="266" class="b">On-call / alert-handling system</text><text x="1240" y="290" class="b">receives the routed notification</text>
+  <text x="1240" y="388" class="h">NOC / responder queue</text><text x="1240" y="419" class="b">Human triage establishes scope,</text><text x="1240" y="443" class="b">freshness and next owner</text>
+  <path d="M1373 319V333" stroke="#61d6c4" stroke-width="3" marker-end="url(#solidArrow)"/>
+  <text x="66" y="559" class="lane">SEPARATE INVESTIGATION EVIDENCE · CONSULTED BY PEOPLE UNLESS A SPECIFIC INTEGRATION IS CONFIRMED</text>
+  <g filter="url(#shadow)">
+    <rect x="64" y="590" width="250" height="112" rx="16" fill="#282d43" stroke="#776d91"/>
+    <rect x="338" y="590" width="250" height="112" rx="16" fill="#282d43" stroke="#776d91"/>
+    <rect x="612" y="590" width="250" height="112" rx="16" fill="#282d43" stroke="#776d91"/>
+    <rect x="886" y="590" width="250" height="112" rx="16" fill="#282d43" stroke="#776d91"/>
+    <rect x="1180" y="590" width="356" height="112" rx="18" fill="#233b48" stroke="#5e9e9a" stroke-width="2"/>
+  </g>
+  <text x="90" y="632" class="h">Service metrics</text><text x="90" y="663" class="micro">latency · errors · capacity</text>
+  <text x="364" y="632" class="h">Network observations</text><text x="364" y="663" class="micro">path · reachability · quality</text>
+  <text x="638" y="632" class="h">Logs / traces</text><text x="638" y="663" class="micro">request-level clues · changes</text>
+  <text x="912" y="632" class="h">Customer reports</text><text x="912" y="663" class="micro">journey · region · time</text>
+  <text x="1210" y="632" class="h">IC evidence review</text><text x="1210" y="663" class="micro">compare scope and timestamps</text>
+  <path d="M314 646H1170M588 646H1170M862 646H1170M1136 646H1170" fill="none" stroke="#f1b86a" stroke-width="2.5" stroke-dasharray="7 7" marker-end="url(#dashArrow)"/>
+  <rect x="64" y="758" width="1472" height="204" rx="22" fill="#111e33" stroke="#344966"/>
+  <text x="94" y="802" class="tag">WHAT THE DIAGRAM CLAIMS</text>
+  <text x="94" y="842" class="b">• An event source can send an alert into an event-management layer.</text>
+  <text x="94" y="872" class="b">• Rules can route notifications to configured destinations.</text>
+  <text x="94" y="902" class="b">• NOC and engineering validate impact using independent evidence.</text>
+  <text x="820" y="842" class="warn">WHAT IT DOES NOT ASSUME</text>
+  <text x="820" y="872" class="b">• The EMS queries, controls or remediates application services.</text>
+  <text x="820" y="902" class="b">• A metrics, log or network product calls the EMS API automatically.</text>
+  <text x="64" y="1005" class="micro">Vendor-neutral model · integrations differ by environment · direct API links require source confirmation</text>
+</svg>
