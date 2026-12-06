@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Incident investigation sequence after an alert</title>
+  <desc id="desc">A technical sequence showing an event routed to a notification destination, NOC validation, IC evidence framing, parallel service and network investigation, a decision gate, mitigation, verification and alert improvement.</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#354863" stroke-width="1" opacity=".3"/></pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1729"/><stop offset="1" stop-color="#1b2b43"/></linearGradient>
+    <marker id="arr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1L11 6L1 11" fill="none" stroke="#57d4c1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="goldArr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1L11 6L1 11" fill="none" stroke="#f0b667" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>text{font-family:Inter,Segoe UI,Arial,sans-serif}.title{font-size:34px;font-weight:700;fill:#f2f6fc}.sub{font-size:17px;fill:#b1c1d6}.lane{font-size:13px;font-weight:700;letter-spacing:1.5px;fill:#91a8c1}.h{font-size:17px;font-weight:700;fill:#eff4fa}.b{font-size:14px;fill:#bbcadc}.sm{font-size:12px;fill:#90a6bf}.tag{font-size:12px;font-weight:700;letter-spacing:1px;fill:#8fe0d2}</style>
+  </defs>
+  <rect width="1600" height="1000" rx="24" fill="url(#bg)"/><rect width="1600" height="1000" rx="24" fill="url(#grid)"/>
+  <text x="64" y="72" class="title">Incident investigation: a decision sequence</text>
+  <text x="66" y="106" class="sub">The IC keeps signal quality, customer impact and technical tests connected</text>
+  <text x="64" y="161" class="lane">EVENT AND INITIAL TRIAGE</text>
+  <g>
+    <rect x="64" y="194" width="238" height="112" rx="16" fill="#192941" stroke="#4a6484"/>
+    <rect x="350" y="194" width="238" height="112" rx="16" fill="#192941" stroke="#4a6484"/>
+    <rect x="636" y="194" width="290" height="112" rx="16" fill="#20403f" stroke="#4b9f92" stroke-width="2"/>
+    <rect x="974" y="194" width="238" height="112" rx="16" fill="#192941" stroke="#4a6484"/>
+    <rect x="1260" y="194" width="276" height="112" rx="16" fill="#3b3329" stroke="#b48a55"/>
+  </g>
+  <text x="88" y="233" class="h">EMS rule matches</text><text x="88" y="262" class="b">An event becomes a</text><text x="88" y="284" class="b">routed notification</text>
+  <text x="374" y="233" class="h">NOC validates</text><text x="374" y="262" class="b">freshness · scope</text><text x="374" y="284" class="b">duplicates · maintenance</text>
+  <text x="660" y="233" class="h">IC frames the picture</text><text x="660" y="262" class="b">customer impact · confirmed facts</text><text x="660" y="284" class="b">hypotheses · unknowns</text>
+  <text x="998" y="233" class="h">Set workstreams</text><text x="998" y="262" class="b">each with one test,</text><text x="998" y="284" class="b">an owner and a return time</text>
+  <text x="1284" y="233" class="h">Evidence gate</text><text x="1284" y="262" class="b">Would this result change</text><text x="1284" y="284" class="b">the next decision?</text>
+  <path d="M304 250H337M590 250H623M928 250H961M1214 250H1247" stroke="#57d4c1" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="64" y="371" class="lane">PARALLEL TECHNICAL VALIDATION · INDEPENDENT DATA SOURCES</text>
+  <rect x="352" y="406" width="410" height="130" rx="18" fill="#1a2a43" stroke="#5b7896"/>
+  <rect x="838" y="406" width="410" height="130" rx="18" fill="#1a2a43" stroke="#5b7896"/>
+  <text x="384" y="448" class="h">Service / application owner</text><text x="384" y="480" class="b">Compare error and latency signals</text><text x="384" y="505" class="b">with the affected user journey</text>
+  <text x="870" y="448" class="h">Network / platform owner</text><text x="870" y="480" class="b">Compare affected and healthy paths</text><text x="870" y="505" class="b">and check relevant changes</text>
+  <path d="M782 306V385Q782 398 762 398" fill="none" stroke="#57d4c1" stroke-width="3" marker-end="url(#arr)"/><path d="M782 385Q802 398 838 398" fill="none" stroke="#57d4c1" stroke-width="3" marker-end="url(#arr)"/>
+  <rect x="520" y="578" width="560" height="85" rx="16" fill="#243a55" stroke="#6283a0"/>
+  <text x="550" y="612" class="tag">IC SYNTHESIS</text><text x="550" y="640" class="b">What agrees? What conflicts? What result would change our hypothesis?</text>
+  <path d="M557 537V566" stroke="#f0b667" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#goldArr)"/><path d="M1043 537V566" stroke="#f0b667" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#goldArr)"/>
+  <path d="M800 664V704" stroke="#57d4c1" stroke-width="3" marker-end="url(#arr)"/>
+  <path d="M800 716L936 790L800 864L664 790Z" fill="#263848" stroke="#d6a65f" stroke-width="2"/>
+  <text x="748" y="784" class="h">Decision</text><text x="700" y="812" class="sm">evidence supports action?</text>
+  <rect x="1010" y="748" width="300" height="90" rx="16" fill="#233e3b" stroke="#55a391"/>
+  <text x="1040" y="782" class="h">Mitigate carefully</text><text x="1040" y="810" class="b">owner · expected signal · rollback</text>
+  <rect x="290" y="748" width="300" height="90" rx="16" fill="#2b3042" stroke="#7b83a0"/>
+  <text x="320" y="782" class="h">Run the next test</text><text x="320" y="810" class="b">re-scope the hypothesis</text>
+  <path d="M936 790H998" stroke="#57d4c1" stroke-width="3" marker-end="url(#arr)"/><text x="949" y="774" class="sm">yes</text>
+  <path d="M664 790H602" stroke="#f0b667" stroke-width="3" marker-end="url(#goldArr)"/><text x="620" y="774" class="sm">not yet</text>
+  <path d="M1160 840V904H800V873" fill="none" stroke="#57d4c1" stroke-width="2.5" marker-end="url(#arr)"/>
+  <rect x="560" y="906" width="480" height="58" rx="16" fill="#17373d" stroke="#4d938e"/>
+  <text x="590" y="942" class="h">Verify the customer journey, then tune alert quality</text>
+</svg>
